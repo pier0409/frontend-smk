@@ -1,8 +1,8 @@
 import { list } from "@/lib/school";
 import { Users, GraduationCap } from "lucide-react";
 
-export default function Structure() {
-  const profile = list("profil")[0];
+export default async function Structure() {
+  const profile = (await list("profil"))[0];
   return (
     <section className="bg-zinc-50 py-16 text-center">
       <p className="font-semibold text-emerald-700">Manajemen Sekolah</p>
@@ -14,7 +14,7 @@ export default function Structure() {
       </div>
       <div className="mx-auto h-10 w-px bg-emerald-300" />
       <div className="mx-auto grid max-w-6xl gap-5 px-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list("struktur").map((item) => (
+        {(await list("struktur")).map((item) => (
           <article
             key={item.id}
             className="rounded-2xl border bg-white p-6 shadow-sm"

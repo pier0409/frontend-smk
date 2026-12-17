@@ -7,11 +7,11 @@ export const dynamic = "force-dynamic";
 export default async function Page() {
   return (
     <Home
-      profile={list("profil")[0]}
-      teachers={list("guru").slice(0, 4)}
-      majors={list("jurusan")}
-      facilities={list("fasilitas")}
-      open={list("ppdb")[0].status === "Dibuka"}
+      profile={(await list("profil"))[0]}
+      teachers={(await list("guru")).slice(0, 4)}
+      majors={await list("jurusan")}
+      facilities={await list("fasilitas")}
+      open={(await list("ppdb"))[0].status === "Dibuka"}
       {...await readHome()}
     />
   );

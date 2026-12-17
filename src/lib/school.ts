@@ -1,6 +1,6 @@
 import "server-only";
-import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
+import { cache } from "react";
+import { configured, postgres, query, schema, seed } from "./database";
 import initial from "./initial.json";
 
 export type Section = keyof typeof initial;
@@ -32,52 +32,42 @@ export const lines = (s: string) =>
     .map((t) => t.trim())
     .filter(Boolean);
 
-let connection: DatabaseSync | undefined;
-export function db() {
-  if (connection) return connection;
-  mkdirSync(".school-data", { recursive: true, mode: 0o700 });
-  const sql = new DatabaseSync(".school-data/school.sqlite");
-  sql.exec(`
- PRAGMA busy_timeout=5000;
- PRAGMA foreign_keys=ON;
- PRAGMA secure_delete=ON;
- CREATE TABLE IF NOT EXISTS content(section TEXT,id TEXT,body TEXT,PRIMARY KEY(section,id));
- CREATE TABLE IF NOT EXISTS photos(id TEXT PRIMARY KEY, mime TEXT, data BLOB);
- CREATE TABLE IF NOT EXISTS applicants(id TEXT PRIMARY KEY,nisn TEXT UNIQUE,body TEXT,status TEXT,created TEXT);
- CREATE TABLE IF NOT EXISTS documents(applicant TEXT REFERENCES applicants(id) ON DELETE CASCADE,kind TEXT,mime TEXT,data BLOB,PRIMARY KEY(applicant,kind));
- `);
-  if (!sql.prepare("PRAGMA user_version").get()?.user_version) {
-    sql.exec("BEGIN IMMEDIATE");
+// React cache shares one public catalog query per render, never across users.
+// Admin sessions, application records, and documents are not part of it.
+const catalog = cache(async () => {
+  if (configured) {
     try {
-      const put = sql.prepare("INSERT OR IGNORE INTO content VALUES(?,?,?)");
-      for (const [key, rows] of Object.entries(initial)) {
-        for (const row of [...rows].reverse())
-          put.run(
-            key,
-            row.id,
-            JSON.stringify({
-              ...row,
-              ...("featured" in row
-                ? { featured: row.featured ? "Ya" : "Tidak" }
-                : {}),
-            }),
-          );
-      }
-      sql.exec("PRAGMA user_version=1; COMMIT");
+      const rows = await query<{ section: string; body: string }>(
+        `SELECT section,body FROM ${schema}.content ORDER BY ${postgres ? "seq" : "rowid"} DESC`,
+      );
+      return { rows, writable: true };
     } catch (error) {
-      sql.exec("ROLLBACK");
-      throw error;
+      console.error(
+        "School catalog unavailable",
+        (error as NodeJS.ErrnoException).code,
+      );
     }
   }
-  connection = sql;
-  return sql;
+  return { rows: seed, writable: false };
+});
+
+export async function storageReady() {
+  return (await catalog()).writable;
 }
-export function list(key: Section): Entry[] {
-  return db()
-    .prepare("SELECT body FROM content WHERE section=? ORDER BY rowid DESC")
-    .all(key)
-    .map((row) => JSON.parse(String(row.body)));
+
+export async function list(key: Section): Promise<Entry[]> {
+  const { rows, writable } = await catalog();
+  const entries: Entry[] = rows
+    .filter((row) => row.section === key)
+    .map((row) => JSON.parse(row.body));
+  if (key === "ppdb" && (!writable || !process.env.ADMIN_PASSWORD)) {
+    entries[0].status = "Ditutup";
+    entries[0].desc =
+      "Pendaftaran online belum tersedia. Silakan hubungi sekolah untuk informasi pendaftaran.";
+  }
+  return entries;
 }
+
 export const destinations: Record<Section, string> = {
   berita: "/berita",
   guru: "/guru",

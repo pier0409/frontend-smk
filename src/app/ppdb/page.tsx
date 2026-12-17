@@ -2,9 +2,9 @@ import { list } from "@/lib/school";
 import Form from "./Form";
 import Link from "next/link";
 
-export default function Page() {
-  const settings = list("ppdb")[0],
-    majors = list("jurusan").map(({ title, id }) => ({ title, id }));
+export default async function Page() {
+  const settings = (await list("ppdb"))[0],
+    majors = (await list("jurusan")).map(({ title, id }) => ({ title, id }));
   return (
     <div className="bg-emerald-50/50 px-4 py-14">
       <section className="mx-auto max-w-3xl">

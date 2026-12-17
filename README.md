@@ -1,50 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SMK Fauzaniyyah
 
-## Getting Started
+Website Next.js untuk informasi sekolah, pengelolaan konten, dan penerimaan peserta didik baru (PPDB).
 
-First, run the development server:
+## Deploy di Vercel
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Gunakan proyek yang terhubung ke cabang `main` dengan framework Next.js dan Node.js 24.
+2. Di **Storage**, hubungkan PostgreSQL (misalnya Neon) ke environment **Production**. Gunakan database khusus aplikasi ini. Di **Settings → Environment Variables**, pastikan tersedia `DATABASE_URL` atau `POSTGRES_URL`. Aplikasi memprioritaskan `DATABASE_URL`. Gunakan URL PostgreSQL dengan koneksi pooled dan TLS. Akun database perlu izin membuat schema `smk_site` dan tabelnya saat inisialisasi pertama.
+3. Tambahkan `ADMIN_PASSWORD` di **Production** dengan kata sandi panjang dan acak. Simpan di pengelola kata sandi. Jangan gunakan awalan `NEXT_PUBLIC_` untuk kredensial. Gunakan database terpisah untuk preview.
+4. Setelah mengubah variabel atau koneksi, lakukan **Redeploy**. Periksa beranda, `/admin/login`, dan `/ppdb` pada domain produksi. Masuk sebagai `admin` dan verifikasi pengaturan PPDB sebelum menerima pendaftar.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tanpa koneksi database di Vercel, situs menampilkan konten awal dari `src/lib/initial.json` dalam mode baca saja. Formulir PPDB dan login memerlukan database yang dapat diakses serta `ADMIN_PASSWORD`. Aplikasi tidak menyimpan data produksi di sistem berkas sementara. Menghubungkan database baru tidak menyalin data lokal maupun berkas pendaftar ke Vercel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Menjalankan secara lokal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Gunakan Node.js 24 dan jalankan `npm ci`. Simpan `ADMIN_PASSWORD` di `.env.local` sebelum menjalankan `npm run dev`. Kata sandi dapat dibuat dengan `openssl rand -hex 24`. Jangan commit berkas rahasia. Jalankan `npm run lint`, `npm run build`, dan `npm start` untuk memeriksa versi produksi.
 
-## Learn More
+Tanpa URL Postgres, server Node lokal memakai SQLite di `.school-data/school.sqlite`. Data awal diimpor sekali. Berkas lama `.school-data/home.json` tetap dibaca sampai pengaturan beranda disimpan ulang. Untuk mencadangkan SQLite, hentikan server dan salin direktori privat `.school-data` ke penyimpanan terenkripsi. Setelah pemulihan, ganti kata sandi agar sesi lama tidak aktif.
 
-To learn more about Next.js, take a look at the following resources:
+## Administrasi
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Admin SMK Fauzaniyyah
-
-Siapkan `ADMIN_PASSWORD` di `.env.local` atau lingkungan server dengan kata sandi acak yang panjang (misalnya hasil `openssl rand -hex 24`). Jangan commit berkas rahasia. Jalankan ulang server setelah mengganti kata sandi.
-
-Masuk di `/admin/login` dengan pengguna `admin`. Satu sesi aktif berlaku hingga delapan jam. Login baru menggantikan sesi lama. Pengumuman dan deskripsi yang disimpan di dasbor langsung tampil di beranda.
-
-Gunakan Node.js 24 dengan modul bawaan `node:sqlite`. Jalankan `npm ci`, lalu `npm run dev`. Untuk produksi jalankan `npm run build` dan `npm start` di server HTTPS. Gunakan satu instans dengan volume persisten privat di `.school-data`. Jangan publikasikan direktori ini sebagai berkas statis.
-
-- `/admin` menyediakan penyunting beranda dan menu konten. Foto bisa memakai URL HTTPS atau unggahan JPG/PNG hingga 2 MB. Isi kolom daftar satu entri per baris.
-- Saat pertama dijalankan, SQLite mengambil data awal dari `src/lib/initial.json`. Setelah itu kelola data di dasbor. Periksa data contoh, kontak, ketentuan, dan kebijakan privasi sebelum menerima pendaftar.
-- Pengaturan PPDB mengatur judul, petunjuk, dan buka/tutup penerimaan. Halaman pendaftar menyediakan pencarian, unduhan dokumen, pembaruan status, dan penghapusan permanen. Panitia menghubungi pendaftar secara manual.
-- Batasi percobaan login dan pengiriman formulir di reverse proxy. Gunakan enkripsi volume, pembatasan akses, serta kebijakan retensi untuk data pribadi dan cadangan. Pengecekan tipe berkas belum menggantikan pemindaian malware.
-- Untuk mencadangkan data, hentikan server terlebih dahulu dan salin `.school-data/school.sqlite` serta `.school-data/home.json` jika ada ke penyimpanan terenkripsi. Pulihkan kedua berkas saat server berhenti. Jangan memindahkan berkas sesi.
+- Satu sesi admin aktif selama maksimal delapan jam. Login baru menggantikan sesi lama. Perubahan kata sandi memerlukan restart atau deploy ulang.
+- Gunakan dasbor untuk memperbarui data contoh, kontak, pengumuman, ketentuan, dan kebijakan privasi sekolah. Foto bisa berupa URL HTTPS atau unggahan JPG/PNG hingga 2 MB. Isi kolom daftar satu entri per baris.
+- Menu Pengaturan PPDB mengatur judul, petunjuk, serta buka/tutup penerimaan. Empat dokumen PPDB dibatasi 2 MB per berkas dan 4 MB total untuk menyesuaikan batas permintaan Vercel. Panitia bisa mencari pendaftar, mengunduh dokumen, memperbarui status, dan menghapus data. Panitia menghubungi pendaftar secara manual.
+- Gunakan HTTPS, pembatasan percobaan login dan pengiriman formulir di firewall, kontrol akses, cadangan terenkripsi, dan aturan retensi data pribadi. Periksa kebijakan penyedia database terkait data siswa. Pengecekan tipe berkas belum menggantikan pemindaian malware.

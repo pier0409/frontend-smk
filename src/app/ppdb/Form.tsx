@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { applicantFields, documents } from "@/lib/admissions";
+import { applicantFields, documents, maxTotalBytes } from "@/lib/admissions";
 import { register } from "./register";
 
 export default function Form({
@@ -31,7 +31,17 @@ export default function Form({
         setPending(true);
         setMessage("");
         try {
-          const result = await register(new FormData(e.currentTarget));
+          const data = new FormData(e.currentTarget);
+          let total = 0;
+          for (const value of data.values())
+            if (value instanceof File) total += value.size;
+          if (total > maxTotalBytes) {
+            setMessage(
+              "Ukuran total dokumen maksimal 4 MB. Perkecil berkas lalu coba lagi.",
+            );
+            return;
+          }
+          const result = await register(data);
           if (result.receipt) {
             setReceipt(result.receipt);
             window.scrollTo(0, 0);
@@ -81,8 +91,8 @@ export default function Form({
       <div className="sm:col-span-2 border-t pt-6">
         <h2 className="text-lg font-bold">Dokumen pendukung</h2>
         <p className="text-sm text-zinc-600">
-          JPG, PNG atau PDF, maksimal 2 MB per berkas. Pas foto harus JPG atau
-          PNG.
+          JPG, PNG atau PDF, maksimal 2 MB per berkas dan 4 MB untuk semua
+          dokumen. Pas foto harus JPG atau PNG.
         </p>
       </div>
       {Object.entries(documents).map(([key, label]) => (

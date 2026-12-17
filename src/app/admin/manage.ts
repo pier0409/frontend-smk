@@ -2,9 +2,10 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
+import { atomic, query, schema, postgres, type Command } from "@/lib/database";
 import { signedIn } from "./actions";
 import {
-  db,
+  storageReady,
   fields,
   section,
   single,
@@ -22,35 +23,41 @@ const url = (value: string) =>
 const image = (value: string) =>
   url(value) || /^\/(bg\.png|logo\.png|foto\?id=[a-f0-9-]{36})$/.test(value);
 
-function cleanPhotos() {
-  db().exec(
-    "DELETE FROM photos WHERE NOT EXISTS (SELECT 1 FROM content WHERE instr(content.body, '/foto?id=' || photos.id)>0)",
-  );
-}
+const cleanPhotos: Command = [
+  `DELETE FROM ${schema}.photos WHERE NOT EXISTS (
+    SELECT 1 FROM ${schema}.content WHERE body LIKE '%/foto?id=' || photos.id || '%'
+  )`,
+];
 
 export async function manage(data: FormData) {
   if (!(await signedIn())) redirect("/admin/login");
   const key = get(data, "section"),
     id = get(data, "id"),
     action = get(data, "action");
-  const sql = db();
+  if (!(await storageReady())) redirect("/admin/login?error=config");
   if (key === "pendaftar") {
     const status = get(data, "status");
     if (action === "delete" && get(data, "confirm") === "on")
-      sql.prepare("DELETE FROM applicants WHERE id=?").run(id);
+      await query(`DELETE FROM ${schema}.applicants WHERE id=$1`, id);
     else if (action === "save" && stages.includes(status))
-      sql.prepare("UPDATE applicants SET status=? WHERE id=?").run(status, id);
+      await query(
+        `UPDATE ${schema}.applicants SET status=$1 WHERE id=$2`,
+        status,
+        id,
+      );
     else redirect("/admin?tab=pendaftar&error=1");
   } else {
     if (!section(key)) redirect("/admin");
-    const current = list(key).find((row) => row.id === id);
+    const current = (await list(key)).find((row) => row.id === id);
     if ((id && !current) || (!id && single.has(key)))
       redirect("/admin?tab=" + key + "&error=1");
     if (action === "delete") {
       if (!current || single.has(key) || get(data, "confirm") !== "on")
         redirect("/admin?tab=" + key + "&error=1");
-      sql.prepare("DELETE FROM content WHERE section=? AND id=?").run(key, id);
-      cleanPhotos();
+      await atomic([
+        [`DELETE FROM ${schema}.content WHERE section=$1 AND id=$2`, key, id],
+        cleanPhotos,
+      ]);
     } else {
       const entry: Entry = { ...current, id: id || randomUUID() };
       const photos = [];
@@ -83,29 +90,29 @@ export async function manage(data: FormData) {
         if (k === "category" && value === "Semua") invalid();
         entry[k] = value;
       }
-      sql.exec("BEGIN IMMEDIATE");
-      try {
-        for (const photo of photos)
-          sql
-            .prepare("INSERT INTO photos VALUES(?,?,?)")
-            .run(photo.id, photo.mime, photo.data);
-        if (key === "berita" && entry.featured === "Ya")
-          sql
-            .prepare(
-              "UPDATE content SET body=json_set(body,'$.featured','Tidak') WHERE section='berita'",
-            )
-            .run();
-        sql
-          .prepare(
-            "INSERT INTO content VALUES(?,?,?) ON CONFLICT(section,id) DO UPDATE SET body=excluded.body",
-          )
-          .run(key, entry.id, JSON.stringify(entry));
-        if (current) cleanPhotos();
-        sql.exec("COMMIT");
-      } catch (error) {
-        sql.exec("ROLLBACK");
-        throw error;
+      const commands: Command[] = photos.map((photo) => [
+        `INSERT INTO ${schema}.photos VALUES ($1,$2,$3)`,
+        photo.id,
+        photo.mime,
+        photo.data,
+      ]);
+      if (key === "berita" && entry.featured === "Ya") {
+        const update = postgres
+          ? `jsonb_set(body::jsonb,'{featured}','"Tidak"')::text`
+          : "json_set(body,'$.featured','Tidak')";
+        commands.push([
+          `UPDATE ${schema}.content SET body=${update} WHERE section='berita'`,
+        ]);
       }
+      commands.push([
+        `INSERT INTO ${schema}.content(section,id,body) VALUES($1,$2,$3)
+        ON CONFLICT(section,id) DO UPDATE SET body=excluded.body`,
+        key,
+        entry.id,
+        JSON.stringify(entry),
+      ]);
+      if (current) commands.push(cleanPhotos);
+      await atomic(commands);
     }
   }
   revalidatePath("/", "layout");

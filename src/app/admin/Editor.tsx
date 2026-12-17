@@ -36,7 +36,14 @@ export function Delete({ tab, id }: { tab: string; id: string }) {
   );
 }
 
-export default function Editor({ tab, row }: { tab: Section; row?: Entry }) {
+export default async function Editor({
+  tab,
+  row,
+}: {
+  tab: Section;
+  row?: Entry;
+}) {
+  const categories = [...new Set((await list(tab)).map((r) => r.category))];
   return (
     <form action={manage} className="grid min-w-0 gap-5 md:grid-cols-2">
       <input type="hidden" name="section" value={tab} />
@@ -97,7 +104,7 @@ export default function Editor({ tab, row }: { tab: Section; row?: Entry }) {
             </label>
             {k === "category" && (
               <datalist id="categories">
-                {[...new Set(list(tab).map((r) => r.category))].map((c) => (
+                {categories.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </datalist>

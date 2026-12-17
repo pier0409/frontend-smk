@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description: "Website Resmi SMK Fauzaniyyah",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -34,13 +34,13 @@ export default function RootLayout({
         className={`${geistSans.className} antialiased min-h-screen flex flex-col`}
       >
         {/* Tambahkan Navbar di sini */}
-        <Navbar profile={list("profil")[0]} />
+        <Navbar profile={(await list("profil"))[0]} />
 
         {/* Main Content (halaman yang berubah-ubah) */}
         <main className="flex-grow">{children}</main>
 
         {/* Tambahkan Footer di sini */}
-        <Footer contact={list("kontak")[0]} />
+        <Footer contact={(await list("kontak"))[0]} />
       </body>
     </html>
   );

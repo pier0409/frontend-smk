@@ -1,6 +1,7 @@
 import "server-only";
-import { readFile, mkdir, rename, writeFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { postgres, query, schema, saveSetting } from "./database";
+import { storageReady } from "./school";
 
 const defaults = {
   announcement: "Pendaftaran PPDB Dibuka!",
@@ -9,17 +10,22 @@ const defaults = {
 };
 
 export async function readHome(): Promise<typeof defaults> {
+  if (!(await storageReady())) return defaults;
   try {
-    return JSON.parse(await readFile(".school-data/home.json", "utf8"));
+    const [row] = await query<{ value: string }>(
+      `SELECT value FROM ${schema}.settings WHERE name='home'`,
+    );
+    if (row) return JSON.parse(row.value);
+    // Existing local installations used a separate file before database settings.
+    if (!postgres)
+      return JSON.parse(await readFile(".school-data/home.json", "utf8"));
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return defaults;
-    throw error;
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT")
+      console.error("Home settings unavailable");
   }
+  return defaults;
 }
 
 export async function saveHome(content: typeof defaults) {
-  await mkdir(".school-data", { recursive: true });
-  const temp = ".school-data/" + randomUUID();
-  await writeFile(temp, JSON.stringify(content));
-  await rename(temp, ".school-data/home.json");
+  await saveSetting("home", content);
 }

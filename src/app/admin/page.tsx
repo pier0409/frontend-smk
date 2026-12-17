@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { readHome } from "@/lib/home";
 import {
-  db,
   destinations,
   list,
   section,
@@ -21,6 +20,7 @@ import {
   single,
   type Section,
 } from "@/lib/school";
+import { query, schema } from "@/lib/database";
 import { logout, publish, signedIn } from "./actions";
 import Editor, { Delete } from "./Editor";
 import Applicants from "./Applicants";
@@ -49,7 +49,8 @@ export default async function Dashboard({
   const { tab = "beranda", edit, saved, error, q = "" } = await searchParams;
   if (!Object.hasOwn(tabs, tab)) redirect("/admin");
   const count = Number(
-    db().prepare("SELECT count(*) AS total FROM applicants").get()?.total,
+    (await query(`SELECT count(*) AS total FROM ${schema}.applicants`))[0]
+      .total,
   );
   const href = section(tab)
     ? destinations[tab]
@@ -71,13 +72,17 @@ export default async function Dashboard({
       <div className="mb-7 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { key: "pendaftar", Icon: Inbox, total: count },
-          { key: "guru", Icon: Users, total: list("guru").length },
+          { key: "guru", Icon: Users, total: (await list("guru")).length },
           {
             key: "jurusan",
             Icon: GraduationCap,
-            total: list("jurusan").length,
+            total: (await list("jurusan")).length,
           },
-          { key: "berita", Icon: Newspaper, total: list("berita").length },
+          {
+            key: "berita",
+            Icon: Newspaper,
+            total: (await list("berita")).length,
+          },
         ].map(({ key, Icon, total }) => (
           <Link
             key={key}
@@ -181,7 +186,7 @@ function Search({ tab, query }: { tab: string; query: string }) {
   );
 }
 
-function Collection({
+async function Collection({
   tab,
   edit,
   query,
@@ -190,7 +195,7 @@ function Collection({
   edit?: string;
   query: string;
 }) {
-  const rows = list(tab);
+  const rows = await list(tab);
   if (single.has(tab)) return <Editor tab={tab} row={rows[0]} />;
   if (edit) {
     const row = rows.find((r) => r.id === edit);

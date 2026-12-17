@@ -1,5 +1,5 @@
 import { signedIn } from "../actions";
-import { db } from "@/lib/school";
+import { query, schema } from "@/lib/database";
 import { documents } from "@/lib/admissions";
 export async function GET(request: Request) {
   if (!(await signedIn())) return new Response(null, { status: 401 });
@@ -7,9 +7,11 @@ export async function GET(request: Request) {
   const kind = params.get("kind") ?? "";
   if (!Object.hasOwn(documents, kind))
     return new Response(null, { status: 404 });
-  const row = db()
-    .prepare("SELECT mime,data FROM documents WHERE applicant=? AND kind=?")
-    .get(params.get("id"), kind);
+  const [row] = await query(
+    `SELECT mime,data FROM ${schema}.documents WHERE applicant=$1 AND kind=$2`,
+    params.get("id"),
+    kind,
+  );
   if (!row) return new Response(null, { status: 404 });
   return new Response(new Uint8Array(row.data as Uint8Array), {
     headers: {

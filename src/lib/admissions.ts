@@ -24,3 +24,6 @@ export const stages = [
   "Diterima",
   "Tidak diterima",
 ];
+
+// Leave room for multipart headers within the Vercel Functions request limit.
+export const maxTotalBytes = 4 * 1024 * 1024;

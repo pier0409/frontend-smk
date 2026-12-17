@@ -1,14 +1,12 @@
-import { db } from "@/lib/school";
+import { query as runQuery, schema } from "@/lib/database";
 import { documents, applicantFields, stages } from "@/lib/admissions";
 import { manage } from "./manage";
 import { Delete } from "./Editor";
 
-export default function Applicants({ query }: { query: string }) {
-  const rows = db()
-    .prepare(
-      "SELECT id,body,status,created FROM applicants ORDER BY created DESC",
-    )
-    .all();
+export default async function Applicants({ query }: { query: string }) {
+  const rows = await runQuery(
+    `SELECT id,body,status,created FROM ${schema}.applicants ORDER BY created DESC`,
+  );
   const matches = rows
     .map((row) => ({
       id: String(row.id),
