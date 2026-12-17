@@ -1,0 +1,444 @@
+{
+  "berita": [
+    {
+      "id": "penerimaan-siswa-baru-2026",
+      "title": "Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2026/2027 Resmi Dibuka",
+      "excerpt": "SMK Fauzaniyyah kembali membuka pendaftaran untuk calon siswa baru. Tersedia kuota beasiswa untuk siswa berprestasi dan kurang mampu...",
+      "category": "Pengumuman",
+      "date": "28 Mei 2026",
+      "author": "Panitia PPDB",
+      "img": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1000&auto=format&fit=crop",
+      "featured": true,
+      "content": "SMK Fauzaniyyah kembali membuka pendaftaran untuk calon siswa baru Tahun Ajaran 2026/2027. Pendaftaran ini terbuka untuk seluruh lulusan SMP/MTs sederajat yang ingin melanjutkan pendidikan vokasi berkualitas dan siap kerja di era modern.\nPada tahun ajaran ini, SMK Fauzaniyyah menawarkan 4 program keahlian unggulan yang telah disesuaikan dengan kebutuhan industri saat ini, yaitu: Tata Busana (Busana Butik), Teknik Kendaraan Ringan Otomotif (TKRO), Desain Komunikasi Visual (DKV), dan Agribisnis Tanaman Pangan & Hortikultura (ATPH).\nKabar gembiranya, tersedia kuota beasiswa khusus bagi calon siswa yang memiliki prestasi akademik maupun non-akademik di tingkat kabupaten/kota, provinsi, hingga nasional. Selain itu, kami juga menyediakan jalur afirmasi untuk keluarga yang membutuhkan agar tetap bisa mendapatkan akses pendidikan yang sangat layak.\nPendaftaran dilakukan sepenuhnya secara online melalui menu 'PPDB Online' di website resmi SMK Fauzaniyyah. Calon pendaftar diharapkan mempersiapkan dokumen persyaratan dalam bentuk digital (scan) seperti Kartu Keluarga, Akta Kelahiran, Pas Foto, dan Surat Keterangan Lulus (SKL) dari SMP/MTs asal."
+    },
+    {
+      "id": "kunjungan-industri-toyota",
+      "title": "Kunjungan Industri Kelas XI ke Pabrik Perakitan Toyota Astra Motor",
+      "excerpt": "Untuk mengenalkan dunia kerja secara langsung, sebanyak 120 siswa melakukan kunjungan industri ke pabrik perakitan mobil...",
+      "category": "Berita Sekolah",
+      "date": "02 Mei 2026",
+      "author": "Tim Jurnalistik",
+      "img": "https://images.unsplash.com/photo-1580981433608-5d9e50337a6a?q=80&w=800&auto=format&fit=crop",
+      "featured": false,
+      "content": "Sebagai bagian dari program penyelarasan kurikulum dengan dunia industri, sebanyak 120 siswa kelas XI SMK Fauzaniyyah melaksanakan Kunjungan Industri (KI) ke pabrik perakitan PT Toyota Motor Manufacturing Indonesia (TMMIN) di Karawang.\nSelama kunjungan, para siswa diajak berkeliling melihat langsung proses perakitan kendaraan mulai dari proses stamping, pengelasan (welding), pengecatan (painting), hingga proses perakitan akhir (assembling) dan quality control.\nKegiatan ini diharapkan dapat membuka wawasan siswa tentang budaya kerja industri yang disiplin, aman, dan efisien (Kaizen), serta memberikan gambaran nyata tentang prospek karir yang menanti mereka setelah lulus nanti."
+    },
+    {
+      "id": "pentingnya-soft-skill",
+      "title": "Mengapa Soft Skill Sama Pentingnya dengan Hard Skill di Dunia Kerja?",
+      "excerpt": "Banyak lulusan yang unggul secara teknis namun gagal saat wawancara kerja. Mari bahas pentingnya komunikasi dan kerja sama tim...",
+      "category": "Artikel Pendidikan",
+      "date": "20 April 2026",
+      "author": "Bimbingan Konseling",
+      "img": "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
+      "featured": false,
+      "content": "Banyak lulusan yang unggul secara teknis namun gagal saat wawancara kerja. Mari bahas pentingnya komunikasi dan kerja sama tim..."
+    },
+    {
+      "id": "launching-tefa-dkv",
+      "title": "Peresmian Studio Teaching Factory (TeFa) Jurusan DKV",
+      "excerpt": "Sekolah resmi meluncurkan studio multimedia berstandar industri yang akan menerima proyek desain dan percetakan dari klien luar...",
+      "category": "Berita Sekolah",
+      "date": "10 April 2026",
+      "author": "Kepala Jurusan DKV",
+      "img": "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800&auto=format&fit=crop",
+      "featured": false,
+      "content": "Sekolah resmi meluncurkan studio multimedia berstandar industri yang akan menerima proyek desain dan percetakan dari klien luar..."
+    },
+    {
+      "id": "jadwal-ujian-akhir",
+      "title": "Jadwal Ujian Akhir Semester (UAS) Genap 2025/2026",
+      "excerpt": "Diberitahukan kepada seluruh siswa kelas X dan XI bahwa Ujian Akhir Semester genap akan dilaksanakan pada awal bulan Juni mendatang...",
+      "category": "Pengumuman",
+      "date": "05 April 2026",
+      "author": "Kurikulum",
+      "img": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop",
+      "featured": false,
+      "content": "Diberitahukan kepada seluruh siswa kelas X dan XI bahwa Ujian Akhir Semester genap akan dilaksanakan pada awal bulan Juni mendatang..."
+    }
+  ],
+  "guru": [
+    {
+      "id": "1",
+      "name": "Eko Prasetyo, M.Kom.",
+      "role": "Kepala Bengkel RPL",
+      "category": "Guru Kejuruan",
+      "icon": "LaptopIcon",
+      "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "2",
+      "name": "Agus Wijaya, S.T.",
+      "role": "Guru Produktif TKRO",
+      "category": "Guru Kejuruan",
+      "icon": "WrenchIcon",
+      "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "3",
+      "name": "Reza Fahlevi, S.Sn.",
+      "role": "Guru Produktif DKV",
+      "category": "Guru Kejuruan",
+      "icon": "PenIcon",
+      "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "4",
+      "name": "Linda Sari, S.E.",
+      "role": "Guru Kejuruan AKL",
+      "category": "Guru Kejuruan",
+      "icon": "BriefcaseIcon",
+      "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "5",
+      "name": "Dra. Hj. Sri Wahyuni",
+      "role": "Guru Matematika",
+      "category": "Guru Umum",
+      "icon": "BookOpenIcon",
+      "image": "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "6",
+      "name": "Ahmad Maulana, S.Pd.",
+      "role": "Guru Pend. Agama Islam",
+      "category": "Guru Umum",
+      "icon": "BookOpenIcon",
+      "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "7",
+      "name": "Ratna Kumala, M.Pd.",
+      "role": "Guru Bahasa Inggris",
+      "category": "Guru Umum",
+      "icon": "BookOpenIcon",
+      "image": "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "8",
+      "name": "Budi Santoso, S.AP.",
+      "role": "Kepala Tata Usaha",
+      "category": "Staf TU",
+      "icon": "BriefcaseIcon",
+      "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "9",
+      "name": "Rina Melati, A.Md.",
+      "role": "Staf Administrasi Keuangan",
+      "category": "Staf TU",
+      "icon": "BriefcaseIcon",
+      "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "10",
+      "name": "Dedi Irawan",
+      "role": "Operator Sekolah (Dapodik)",
+      "category": "Staf TU",
+      "icon": "BriefcaseIcon",
+      "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "11",
+      "name": "Mang Ujang",
+      "role": "Koordinator Kebersihan",
+      "category": "Tenaga Pendukung",
+      "icon": "WrenchIcon",
+      "image": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "12",
+      "name": "Pak Yanto",
+      "role": "Kepala Keamanan (Security)",
+      "category": "Tenaga Pendukung",
+      "icon": "ShieldCheckIcon",
+      "image": "https://images.unsplash.com/photo-1566492031525-1c19bea71a01?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "13",
+      "name": "Bi Imah",
+      "role": "Staf Kebersihan",
+      "category": "Tenaga Pendukung",
+      "icon": "WrenchIcon",
+      "image": "https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=500&auto=format&fit=crop"
+    }
+  ],
+  "jurusan": [
+    {
+      "id": "tata-busana",
+      "title": "Tata Busana (Busana Butik)",
+      "icon": "Scissors",
+      "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=2000&auto=format&fit=crop",
+      "desc": "Program keahlian Tata Busana menyiapkan peserta didik untuk memiliki kemampuan di bidang pembuatan busana, mulai dari desain, pembuatan pola, pemotongan bahan, hingga menjahit dan penyelesaian akhir (finishing) berstandar butik dan industri garmen.",
+      "kompetensi": "Fashion Illustration\nPattern Making\nGarment Production",
+      "peluang": "Fashion Designer\nPattern Maker\nQuality Control Garment\nFashion Stylist\nWirausaha Butik & Konveksi",
+      "singkatan": "Tata Busana",
+      "materi": "Dasar Desain & Fashion Illustration\nPembuatan Pola (Pattern Making)\nTeknologi Menjahit\nPembuatan Busana Custom Made\nProduksi Busana Industri\nPembuatan Hiasan Busana (Bordir/Payet)",
+      "fasilitas": "Laboratorium Menjahit & Pola\nMesin Jahit High-Speed Industri\nMesin Obras, Neci, & Pasang Kancing\nRuang Pameran (Fashion Gallery)",
+      "summary": "Mempelajari teknik desain, pembuatan pola, dan penjahitan busana dengan standar industri fashion dan butik terkini."
+    },
+    {
+      "id": "tkro",
+      "title": "Teknik Kendaraan Ringan Otomotif (TKRO)",
+      "icon": "Wrench",
+      "image": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=2000&auto=format&fit=crop",
+      "desc": "Program keahlian yang membekali peserta didik dengan ilmu kendaraan bermotor roda empat atau lebih. Fokus pada penguasaan keterampilan perawatan dan perbaikan mesin (Engine), sasis (Chassis), pemindah tenaga (Transmission), hingga kelistrikan (Electrical) sesuai standar ATPM.",
+      "kompetensi": "Engine Maintenance\nElectrical Systems\nChassis & Suspension",
+      "peluang": "Teknisi/Mekanik Mobil Profesional\nService Advisor\nQuality Control Pabrik Otomotif\nOperator Alat Berat\nWirausaha Bengkel Otomotif",
+      "singkatan": "TKRO",
+      "materi": "Gambar Teknik Otomotif\nTeknologi Dasar Otomotif\nPemeliharaan Mesin Kendaraan Ringan\nPemeliharaan Sasis & Pemindah Tenaga\nPemeliharaan Kelistrikan Kendaraan\nManajemen Bengkel",
+      "fasilitas": "Bengkel Otomotif Standar Industri\nEngine Scanner & Diagnostic Tools\nCar Lift, Spooring & Balancing Tools\nUnit Mobil Praktik Generasi Terbaru",
+      "summary": "Fokus pada perawatan, perbaikan, dan analisis sistem otomotif kendaraan ringan sesuai standar industri ATPM."
+    },
+    {
+      "id": "dkv",
+      "title": "Desain Komunikasi Visual (DKV)",
+      "icon": "Monitor",
+      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=2000&auto=format&fit=crop",
+      "desc": "Desain Komunikasi Visual (sebelumnya Multimedia) mempelajari seni komunikasi menggunakan elemen visual. Siswa dibekali kemampuan desain grafis, ilustrasi, fotografi, videografi, hingga animasi untuk menyampaikan pesan secara efektif, kreatif, dan informatif di era digital.",
+      "kompetensi": "Graphic Design\nVideography\nDigital Branding",
+      "peluang": "Graphic Designer\nVideo Editor & Videographer\nAnimator & Illustrator\nArt Director / Creative Director\nContent Creator & Social Media Specialist",
+      "singkatan": "DKV",
+      "materi": "Dasar Seni Rupa & Tipografi\nIlustrasi Digital & Manual\nFotografi & Videografi\nDesain Grafis Percetakan & UI/UX\nAnimasi 2D & 3D\nDesain Media Interaktif",
+      "fasilitas": "Laboratorium Komputer iMac/PC High-end\nStudio Fotografi & Videografi\nDrawing Tablet/Pen Tablet\nRuang Produksi Podcast & Audio",
+      "summary": "Mengembangkan kreativitas dalam perancangan media komunikasi visual, branding, dan produksi multimedia interaktif."
+    },
+    {
+      "id": "atph",
+      "title": "Agribisnis Tanaman Pangan & Hortikultura",
+      "icon": "Sprout",
+      "image": "https://images.unsplash.com/photo-1592982537447-6f2a6a0c5c13?q=80&w=2000&auto=format&fit=crop",
+      "desc": "Program keahlian yang mencetak technopreneur muda di bidang pertanian. Mempelajari dari proses pembibitan, penanaman, pemeliharaan, hingga panen dan pascapanen dengan menerapkan teknologi pertanian modern (seperti hidroponik dan smart farming) yang ramah lingkungan.",
+      "kompetensi": "Crop Production\nHydroponics\nAgribusiness Management",
+      "peluang": "Pengusaha Agribisnis (Agripreneur)\nKonsultan & Penyuluh Pertanian\nQuality Control Produk Pertanian\nMandor Perkebunan\nPeneliti Pertanian",
+      "singkatan": "ATPH",
+      "materi": "Dasar Budidaya Tanaman\nPembiakan Tanaman (Vegetatif & Generatif)\nAgribisnis Tanaman Pangan\nAgribisnis Tanaman Sayuran & Buah\nAgribisnis Tanaman Hias\nTeknik Hidroponik & Kultur Jaringan",
+      "fasilitas": "Lahan Pertanian Praktik Terpadu\nGreenhouse (Rumah Kaca) Modern\nInstalasi Hidroponik & Aquaponik\nAlat Mesin Pertanian (Alsintan)",
+      "summary": "Mempelajari agribisnis tanaman pangan, hortikultura, hingga teknik budidaya pertanian modern dan hidroponik."
+    }
+  ],
+  "galeri": [
+    {
+      "id": "1",
+      "title": "Koleksi Busana Muslim Modern",
+      "category": "Tata Busana",
+      "img": "https://images.unsplash.com/photo-1550614000-4b95d415d183?q=80&w=800&auto=format&fit=crop",
+      "date": "15 Mei 2026",
+      "author": "Siti Aisyah",
+      "images": ""
+    },
+    {
+      "id": "2",
+      "title": "Restorasi Mesin EFI",
+      "category": "TKRO",
+      "img": "https://images.unsplash.com/photo-1635338661906-8bceb812f845?q=80&w=800&auto=format&fit=crop",
+      "date": "10 April 2026",
+      "author": "Budi Santoso",
+      "images": ""
+    },
+    {
+      "id": "3",
+      "title": "Branding Identitas UMKM",
+      "category": "DKV",
+      "img": "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800&auto=format&fit=crop",
+      "date": "22 Maret 2026",
+      "author": "Reza Fahlevi",
+      "images": ""
+    },
+    {
+      "id": "8",
+      "title": "Lomba Kompetensi Siswa (LKS) Tingkat Provinsi",
+      "category": "Kegiatan",
+      "img": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop",
+      "images": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop\nhttps://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800&auto=format&fit=crop\nhttps://images.unsplash.com/photo-1511632765486-a01980e01a18?q=80&w=800&auto=format&fit=crop",
+      "date": "15 September 2025",
+      "author": "Humas SMK Fauzaniyyah"
+    },
+    {
+      "id": "10",
+      "title": "Upacara Hari Kemerdekaan RI",
+      "category": "Kegiatan",
+      "img": "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop",
+      "images": "https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop\nhttps://images.unsplash.com/photo-1523580494112-071dcb85170d?q=80&w=800&auto=format&fit=crop",
+      "date": "17 Agustus 2025",
+      "author": "Tim Dokumentasi OSIS"
+    }
+  ],
+  "prestasi": [
+    {
+      "id": "1",
+      "title": "Juara 1 LKS Otomotif Tingkat Provinsi",
+      "category": "Akademik",
+      "year": "2026",
+      "img": "https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?q=80&w=800&auto=format&fit=crop",
+      "icon": "Trophy",
+      "desc": "Kompetisi adu keterampilan teknis mesin kendaraan ringan. Siswa berhasil menyelesaikan troubleshooting mesin dengan waktu tercepat dan akurasi tinggi.",
+      "location": "Bandung, Jawa Barat",
+      "winner": "Mochammad Rizky"
+    },
+    {
+      "id": "2",
+      "title": "Medali Emas Pencak Silat Nasional",
+      "category": "Non-Akademik",
+      "year": "2026",
+      "img": "https://images.unsplash.com/photo-1599586120429-48842e6d62b5?q=80&w=800&auto=format&fit=crop",
+      "icon": "Medal",
+      "desc": "Kejuaraan nasional yang diikuti oleh ratusan atlet dari berbagai sekolah di seluruh Indonesia. Atlet sekolah berhasil meraih emas di kelas berat 60kg.",
+      "location": "Jakarta",
+      "winner": "Siti Aisyah"
+    },
+    {
+      "id": "3",
+      "title": "Juara 3 Desain Grafis FLS2N",
+      "category": "Akademik",
+      "year": "2025",
+      "img": "https://images.unsplash.com/photo-1626785774573-4b799315347d?q=80&w=800&auto=format&fit=crop",
+      "icon": "Trophy",
+      "desc": "Kompetisi seni desain poster bertemakan lingkungan hidup. Karya siswa dinilai kreatif dan memiliki pesan visual yang kuat.",
+      "location": "Surabaya",
+      "winner": "Reza Fahlevi"
+    }
+  ],
+  "fasilitas": [
+    {
+      "title": "Laboratorium Komputer & Studio DKV",
+      "desc": "Dilengkapi dengan perangkat spesifikasi tinggi standar industri kreatif.",
+      "img": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1000&auto=format&fit=crop",
+      "id": "1"
+    },
+    {
+      "title": "Bengkel Otomotif Terpadu",
+      "desc": "",
+      "img": "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=500&auto=format&fit=crop",
+      "id": "2"
+    },
+    {
+      "title": "Perpustakaan Digital",
+      "desc": "Akses ribuan e-book dan jurnal referensi.",
+      "img": "",
+      "id": "3"
+    }
+  ],
+  "profil": [
+    {
+      "principal": "Dr. Ir. H. M. Ilyas",
+      "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop",
+      "quote": "Kami berkomitmen mencetak lulusan yang tidak hanya cerdas secara akademis, tetapi juga memiliki keterampilan teknis mumpuni dan karakter kuat.",
+      "history": "Didirikan pada tahun 2005, SMK Fauzaniyyah bermula dari tekad untuk menjembatani kesenjangan antara pendidikan formal dan kebutuhan nyata industri. Berawal dari satu program keahlian, kini kami berkembang pesat menjadi pusat keunggulan vokasi.",
+      "story": "SMK Fauzaniyyah didirikan dengan visi besar untuk menjawab tantangan industri yang berkembang pesat. Berawal dari fasilitas sederhana dengan komitmen yang luar biasa, kami terus bertransformasi menjadi pusat keunggulan pendidikan vokasi di wilayah ini.\nSetiap tonggak sejarah yang kami lalui adalah bukti kerja keras pendidik, staf, dan tentu saja para siswa yang telah mengukir prestasi di berbagai bidang teknologi dan bisnis.",
+      "vision": "Menjadi lembaga pendidikan kejuruan berstandar internasional yang unggul dan inovatif.",
+      "mission": "Menyelenggarakan pembelajaran inovatif berbasis Teaching Factory.\nMembentuk karakter lulusan yang berakhlak mulia dan profesional.",
+      "cover": "/bg.png",
+      "id": "1"
+    }
+  ],
+  "sejarah": [
+    {
+      "year": "2005",
+      "title": "Founding Year",
+      "desc": "Peresmian SMK Fauzaniyyah dengan dua program keahlian awal: Teknik Komputer dan Jaringan serta Akuntansi.",
+      "img": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop",
+      "id": "1"
+    },
+    {
+      "year": "2012",
+      "title": "Digital Expansion",
+      "desc": "Pembangunan laboratorium komputer modern dan integrasi kurikulum berbasis industri teknologi digital.",
+      "img": "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
+      "id": "2"
+    },
+    {
+      "year": "2018",
+      "title": "National Recognition",
+      "desc": "Meraih akreditasi 'A' Unggul dan memenangkan penghargaan sebagai SMK Model Tingkat Provinsi.",
+      "img": "https://images.unsplash.com/photo-1560523159-4a9692d222ef?q=80&w=800&auto=format&fit=crop",
+      "id": "3"
+    },
+    {
+      "year": "2024",
+      "title": "Modernist Excellence",
+      "desc": "Peluncuran program magang internasional dan gedung pusat inovasi teknologi terbaru.",
+      "img": "https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800&auto=format&fit=crop",
+      "id": "4"
+    }
+  ],
+  "struktur": [
+    {
+      "role": "Komite Sekolah",
+      "name": "H. Ahmad Fauzan, M.Pd.",
+      "id": "1"
+    },
+    {
+      "role": "Wakasek Kurikulum",
+      "name": "Budi Santoso, S.T.",
+      "id": "2"
+    },
+    {
+      "role": "Wakasek Kesiswaan",
+      "name": "Siti Aminah, M.Pd.",
+      "id": "3"
+    },
+    {
+      "role": "Wakasek Sarpras",
+      "name": "Hendra Jaya, M.T.",
+      "id": "4"
+    },
+    {
+      "role": "Wakasek Humas",
+      "name": "Dewi Lestari, S.I.Kom.",
+      "id": "5"
+    },
+    {
+      "role": "Ketua Jurusan RPL",
+      "name": "Eko Prasetyo, M.Kom.",
+      "id": "6"
+    },
+    {
+      "role": "Ketua Jurusan TKR",
+      "name": "Agus Wijaya, S.T.",
+      "id": "7"
+    },
+    {
+      "role": "Ketua Jurusan AKL",
+      "name": "Linda Sari, S.E., Ak.",
+      "id": "8"
+    },
+    {
+      "role": "Ketua Jurusan TKJ",
+      "name": "Rahmat Hidayat, M.T.",
+      "id": "9"
+    },
+    {
+      "role": "Ketua Jurusan DKV",
+      "name": "Reza Fahlevi, S.Sn.",
+      "id": "10"
+    }
+  ],
+  "kontak": [
+    {
+      "address": "Jl. Pendidikan No. 123, Bandung, Jawa Barat",
+      "phone": "(022) 123-4567 / 0812-3456-7890",
+      "email": "info@smkfauzaniyyah.sch.id",
+      "hours": "Senin - Jumat: 07.00 - 16.00 WIB",
+      "facebook": "",
+      "instagram": "",
+      "youtube": "",
+      "twitter": "",
+      "id": "1"
+    }
+  ],
+  "ppdb": [
+    {
+      "status": "Dibuka",
+      "title": "Pendaftaran Peserta Didik Baru",
+      "desc": "Lengkapi data calon siswa dan unggah berkas pendukung untuk verifikasi oleh panitia.",
+      "id": "1"
+    }
+  ],
+  "kebijakan": [
+    {
+      "privacy": "Data dan dokumen pendaftar digunakan untuk verifikasi penerimaan siswa. Hubungi sekolah untuk koreksi atau penghapusan data.",
+      "terms": "Pastikan informasi dan dokumen yang diserahkan benar. Pengiriman formulir belum menjamin penerimaan.",
+      "id": "1"
+    }
+  ]
+}

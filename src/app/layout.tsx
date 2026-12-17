@@ -1,19 +1,23 @@
+import { list } from "@/lib/school";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "SMK Fauzaniyyah",
   description: "Website Resmi SMK Fauzaniyyah",
@@ -25,18 +29,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
+    <html lang="id" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body
+        className={`${geistSans.className} antialiased min-h-screen flex flex-col`}
+      >
         {/* Tambahkan Navbar di sini */}
-        <Navbar />
-        
+        <Navbar profile={list("profil")[0]} />
+
         {/* Main Content (halaman yang berubah-ubah) */}
-        <main className="flex-grow">
-          {children}
-        </main>
+        <main className="flex-grow">{children}</main>
 
         {/* Tambahkan Footer di sini */}
-        <Footer />
+        <Footer contact={list("kontak")[0]} />
       </body>
     </html>
   );
