@@ -7,7 +7,15 @@ import initial from "./initial.json";
 
 // Vercel Functions cannot share local files. Only the standalone Node server
 // may use the existing SQLite database; never put school records in /tmp.
-const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+// Vercel can prefix the integration variables with its connection name.
+const connectionString = [
+  process.env.DATABASE_URL,
+  process.env.POSTGRES_URL,
+  process.env.STORAGE_DATABASE_URL,
+  process.env.STORAGE_POSTGRES_URL,
+  process.env.NEON_DATABASE_URL,
+  process.env.NEON_POSTGRES_URL,
+].find((url) => url?.trim())?.trim();
 const onVercel = Boolean(
   process.env.VERCEL ||
     process.env.VERCEL_ENV ||

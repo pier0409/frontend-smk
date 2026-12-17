@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { LogIn, ShieldCheck } from "lucide-react";
+import { configured } from "@/lib/database";
 import { storageReady } from "@/lib/school";
 import { login, signedIn } from "../actions";
 
@@ -10,7 +11,8 @@ export default async function Login({
 }) {
   if (await signedIn()) redirect("/admin");
   const { error } = await searchParams;
-  const ready = Boolean(process.env.ADMIN_PASSWORD) && (await storageReady());
+  const accountReady = Boolean(process.env.ADMIN_PASSWORD);
+  const databaseReady = await storageReady();
   return (
     <div className="mx-auto grid max-w-4xl overflow-hidden rounded-3xl border bg-white shadow-xl shadow-emerald-950/5 md:grid-cols-2">
       <div className="flex min-h-40 flex-col justify-end bg-[linear-gradient(transparent,#022c22),url('/bg.png')] bg-cover bg-right p-7 text-white md:p-10">
@@ -20,13 +22,17 @@ export default async function Login({
       </div>
       <form action={login} className="space-y-5 p-6 md:p-10">
         <h1 className="text-3xl font-bold tracking-tight">Login Admin</h1>
-        {!ready ? (
+        {!accountReady || !databaseReady ? (
           <p
             role="status"
             className="rounded-xl bg-amber-50 p-4 text-amber-950"
           >
-            Login belum tersedia. Pengelola situs perlu memeriksa pengaturan
-            akun admin dan koneksi database.
+            Login belum tersedia.
+            {!accountReady && " Akun admin belum dikonfigurasi."}
+            {!databaseReady &&
+              (configured
+                ? " Database sementara tidak dapat diakses."
+                : " Database belum terhubung ke aplikasi.")}
           </p>
         ) : (
           <>

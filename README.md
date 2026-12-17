@@ -5,7 +5,7 @@ Website Next.js untuk informasi sekolah, pengelolaan konten, dan penerimaan pese
 ## Deploy di Vercel
 
 1. Gunakan proyek yang terhubung ke cabang `main` dengan framework Next.js dan Node.js 24.
-2. Di **Storage**, hubungkan PostgreSQL (misalnya Neon) ke environment **Production**. Gunakan database khusus aplikasi ini. Di **Settings → Environment Variables**, pastikan tersedia `DATABASE_URL` atau `POSTGRES_URL`. Aplikasi memprioritaskan `DATABASE_URL`. Gunakan URL PostgreSQL dengan koneksi pooled dan TLS. Akun database perlu izin membuat schema `smk_site` dan tabelnya saat inisialisasi pertama.
+2. Di **Storage**, hubungkan PostgreSQL (misalnya Neon) ke environment **Production**. Gunakan database khusus aplikasi ini. Di **Settings → Environment Variables**, pastikan tersedia `DATABASE_URL` atau `POSTGRES_URL`. Aplikasi memprioritaskan `DATABASE_URL`, lalu `POSTGRES_URL`. Jika integrasi memakai awalan `STORAGE_` atau `NEON_`, kedua nama variabel tersebut juga didukung dengan awalan ini. Gunakan URL PostgreSQL dengan koneksi pooled dan TLS. Akun database perlu izin membuat schema `smk_site` dan tabelnya saat inisialisasi pertama.
 3. Tambahkan `ADMIN_PASSWORD` di **Production** dengan kata sandi panjang dan acak. Simpan di pengelola kata sandi. Jangan gunakan awalan `NEXT_PUBLIC_` untuk kredensial. Gunakan database terpisah untuk preview.
 4. Setelah mengubah variabel atau koneksi, lakukan **Redeploy**. Periksa beranda, `/admin/login`, dan `/ppdb` pada domain produksi. Masuk sebagai `admin` dan verifikasi pengaturan PPDB sebelum menerima pendaftar.
 
